@@ -1,0 +1,146 @@
+/* General styles */
+body {
+  background-color: #cbccd0;
+  color: #f5f5f5;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero header */
+.hero-header {
+  background-color: #fbfbfb;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero-header h1 {
+  color: #050401;
+}
+
+/* Search bar */
+.searchbar {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.search_input {
+  width: 50%;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: #f2f4f6;
+  color: #f5f5f5;
+}
+
+.search_icon {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.search_icon i {
+  color: #080806;
+}
+
+/* Product section */
+.product-section {
+  background-color: #d3d4d7;
+  padding: 20px 0;
+}
+
+.section-title {
+  color: #010106;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.product-card {
+  background-color: #9d9fa2;
+  border: 1px solid #030304;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+.product-info h5 {
+  color: #02090b;
+  margin-bottom: 10px;
+}
+
+.product-info p {
+  color: #010701;
+}
+
+/* Product actions */
+.product-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.add-to-cart-icon,
+.quick-view-icon {
+  background-color: #1e2a3a;
+  color: #0c0e09;
+  border: none;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart-icon:hover,
+.quick-view-icon:hover {
+  background-color: #31b153; /* Darker yellow for hover effect */
+  color: #0a0d10;
+}
+
+/* Modal styles */
+.modal-content {
+  background-color: #2e3a1e;
+  border: 1px solid #9ca799;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: #040605;
+}
+
+.modal-title {
+  color: #7518f0;
+}
+
+.modal-body p,
+.modal-body h4,
+.modal-body .h5 {
+  color: #ffffff;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .search_input {
+    width: 100%;
+  }
+}
+
+.product-actions .fa-shopping-cart, 
+.product-actions .fa-eye {
+  cursor: pointer;
+  margin: 0 10px;
+  color: #6FFFE9;
+}
+
+.product-actions .fa-shopping-cart:hover,
+.product-actions .fa-eye:hover {
+  color: #eaf4ec; /* Change to any hover color you prefer */
+}
+
