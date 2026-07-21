@@ -109,10 +109,15 @@ const Register = () => {
           toast.error(res.data.message);
         }
       })
-      .catch((err) => {
-        console.error(err);
-        toast.error("Registration failed. Please try again.");
-      });
+      .catch((error) => {
+    console.log("Registration error:", error);
+    console.log("Backend response:", error.response?.data);
+
+    toast.error(
+        error.response?.data?.message ||
+        "Registration failed"
+    );
+});
   };
 
   return (

@@ -1,50 +1,73 @@
-// models/orderModel.js
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+const mongoose = require("mongoose");
 
-const orderSchema = new Schema({
+const orderSchema = new mongoose.Schema(
+  {
     userID: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'users',
-        required: true,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      required: true,
     },
-    cartItems: [{
-        cartID: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'CartItem',
-            required: true,
-        }
-    }],
-    // Optional: Add the shippingID field if needed
-    // shippingID: {
-    //     type: mongoose.Schema.Types.ObjectId,
-    //     ref: 'ShippingInfo',
-    //     required: true,
-    // },
-    totalPayment: {
-        type: Number,
-        required: true,
-        default: 0,
-    },
-    paymentMethod: {
-        type: String,
-        required: true,
-    },
-    orderStatus: {
-        type: String,
-        required: true,
-        default: 'pending',
-    },
-    returnStatus: {
-        type: String,
-        required: true,
-        default: 'Not Returned',
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now,
-    },
-});
 
-const Order = mongoose.model('Order', orderSchema);
+    cartItems: [
+      {
+        cartID: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "CartItem",
+          required: true,
+        },
+      },
+    ],
+
+    shippingID: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "ShippingInfo",
+      required: false,
+      default: null,
+    },
+
+    totalPayment: {
+      type: Number,
+      required: true,
+      default: 0,
+      min: 0,
+    },
+
+    paymentMethod: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    orderStatus: {
+      type: String,
+      enum: [
+        "pending",
+        "Approved",
+        "Cancelled",
+        "Processing",
+        "Shipped",
+        "Delivered",
+      ],
+      default: "pending",
+    },
+
+    returnStatus: {
+      type: String,
+      enum: [
+        "Not Returned",
+        "Requested",
+        "Approved",
+        "Rejected",
+        "Returned",
+      ],
+      default: "Not Returned",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const Order = mongoose.model("Order", orderSchema);
+
 module.exports = Order;

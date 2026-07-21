@@ -9,6 +9,7 @@ const orderRoutes = require('./routes/orderRoutes');
 const shippingRoutes = require('./routes/shippingRoutes');
 const session = require('express-session');
 
+
 // create app
 const app = express();
 
@@ -64,6 +65,7 @@ app.use('/api/cart', require('./routes/cartRoutes'));
 app.use('/api/createorder', orderRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/shipping', shippingRoutes);
+
 
 // test route
 app.get('/', (req, res) => {

@@ -22,4 +22,13 @@ router.delete('/cancelOrder/:id', authGuard, orderController.cancelOrder);
 // Update the return status of an order
 router.put('/updateReturnStatus/:id', authGuard, orderController.updateReturnStatus);
 
+
+router.get(
+  "/",
+  authGuard,
+  orderController.getAllOrders
+);
+
+
+
 module.exports = router;

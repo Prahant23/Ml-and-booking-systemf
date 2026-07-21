@@ -11,9 +11,7 @@ const Api = axios.create({
 // API setup for file uploads
 const uploadApi = axios.create({
   baseURL: "http://localhost:4000", // Changed to HTTP if HTTPS is not used
-  headers: {
-    "Content-type": "multipart/form-data",  // Default content type for file uploads
-  },
+ 
 });
 
 // Function to get Authorization headers for authenticated requests
@@ -41,11 +39,14 @@ export const resetPasswordApi = (data, token) => Api.put(`/api/user/reset-passwo
 export const changePasswordApi = (userId, data) => Api.put(`/api/user/changePassword`, { userId, oldPassword: data.oldPassword, newPassword: data.newPassword });
 
 // Product APIs
-export const getAllProductsAPI = () => Api.get("/api/product/getProducts");
-export const getSingleProductAPI = (id) => Api.get(`/api/product/get_product/${id}`);
-export const createProductApi = (formData) => Api.post("/api/product/createProduct", formData, getAuthHeaders());
-export const updateProductAPI = (id, formData) => Api.put(`/api/product/update_product/${id}`, formData, getAuthHeaders());
-export const deleteProductAPI = (id) => Api.delete(`/api/product/${id}`, getAuthHeaders());
+export const getAllProductsAPI = () =>uploadApi.get("/api/product/getProducts");
+export const getSingleProductAPI = (id) =>uploadApi.get(`/api/product/get_product/${id}`);
+export const createProductApi = (formData) =>uploadApi.post("/api/product/createProduct",formData, getAuthHeaders()
+  );
+export const updateProductAPI = (id, formData) =>uploadApi.put(`/api/product/update_product/${id}`,
+    formData,getAuthHeaders()
+  );
+export const deleteProductAPI = (id) =>Api.delete(`/api/product/${id}`, getAuthHeaders());
 
 // Booking APIs
 export const createBookingAPI = (data) => Api.post("/api/bookings", data, getAuthHeaders());

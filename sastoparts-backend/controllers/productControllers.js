@@ -2,6 +2,7 @@ const User = require("../model/userModel");
 const cloudinary = require("cloudinary").v2; // Ensure correct import of cloudinary
 const Products = require("../model/productModel");
 
+
 // Create product
 const createProduct = async (req, res) => {
   // Destructure incoming data

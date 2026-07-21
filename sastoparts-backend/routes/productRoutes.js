@@ -11,3 +11,4 @@ router.put('/update_product/:id', authGuardAdmin, productControllers.updateProdu
 router.delete('/:id',authGuardAdmin, productControllers.deleteProduct); // Route for deleting a product
 
 module.exports = router;
+    

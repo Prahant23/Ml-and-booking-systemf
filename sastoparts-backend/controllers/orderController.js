@@ -22,6 +22,7 @@ const createOrder = async (req, res) => {
         });
 
         await newOrder.save();
+        
 
         res.status(201).json({
             success: true,
@@ -104,33 +105,23 @@ const getOrderByUserID = async (req, res) => {
 // Get all orders
 const getAllOrders = async (req, res) => {
     try {
-        const listOfOrders = await Order.find().populate({
-            path: 'cartItems.cartID',
-            model: 'CartItem',
-            select: 'itemID totalPrice cartQuantity',
-            populate: {
-                path: 'itemID',
-                model: 'Item',
-                select: 'itemName itemPrice itemImage quantity owner'
-            }
-        }).populate({
-            path: 'shippingID',
-            model: 'ShippingInfo',
-            select: 'firstName lastName contactNumber address specificRequirements pickUpDate returnDate'
-        }).exec();
+        const listOfOrders = await Order.find({}) 
+            .sort({ createdAt: -1 })
+            .exec();
 
         res.status(200).json({
             success: true,
-            message: 'Orders fetched successfully',
+            message: "Orders fetched successfully",
             orders: listOfOrders,
-            count: listOfOrders.length
+            count: listOfOrders.length,
         });
     } catch (error) {
-        console.error('Error fetching orders:', error);
+        console.error("Error fetching orders:", error);
+
         res.status(500).json({
             success: false,
-            message: 'Server Error',
-            error: error.message
+            message: "Server Error",
+            error: error.message,
         });
     }
 };
@@ -226,6 +217,8 @@ const cancelOrder = async (req, res) => {
         });
     }
 };
+
+
 
 module.exports = {
     createOrder,

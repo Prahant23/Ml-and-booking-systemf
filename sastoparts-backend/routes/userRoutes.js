@@ -11,7 +11,7 @@ const {
   getUsers,
   updateUser,
   deleteUser,
-  verifyEmail,
+
   changePassword,
   logout,
   checkSession
@@ -40,7 +40,6 @@ router.get('/users/:id?', getUsers);
 router.put('/update/:id', upload.single('avatar'), updateUser); 
 router.put('/updateUser/:id', updateUser);
 router.delete('/delete/:id', deleteUser);
-router.get('/verify-email/:token', verifyEmail);
 router.put('/changepassword', changePassword);
 router.post('/logout', logout);
 router.get('/check-session', checkSession);

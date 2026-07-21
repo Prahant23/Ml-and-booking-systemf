@@ -2,7 +2,7 @@ const Users = require("../model/userModel.js");
 const bcrypt = require('bcrypt');
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
-const { sendEmail } = require("../middleware/sendEmails.js");
+
 
 const MAX_LOGIN_ATTEMPTS = 3;
 const LOCKOUT_DURATION = 15 * 60 * 1000; // 15 minutes
@@ -10,48 +10,66 @@ const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 12;
 
 const create = async (req, res) => {
-  const { firstName, email, password, lastName, contactNumber, address } = req.body;
+  const {
+    firstName,
+    email,
+    password,
+    lastName,
+    contactNumber,
+    address
+  } = req.body;
 
+  // Validate required fields
   if (!firstName || !email || !password || !lastName) {
-    return res.status(400).json({ message: "Please fill all required fields" });
+    return res.status(400).json({
+      success: false,
+      message: "Please fill all required fields"
+    });
   }
 
   try {
-    const existingUser = await Users.findOne({ email: email });
+    // Check if user already exists
+    const existingUser = await Users.findOne({ email });
+
     if (existingUser) {
-      return res.status(400).json({ success: false, message: "User already exists" });
+      return res.status(400).json({
+        success: false,
+        message: "User already exists"
+      });
     }
 
+    // Create new user
     const newUser = new Users({
       firstName,
       lastName,
       email,
       password,
       contactNumber,
-      address
+      address,
+
+      // Since email verification is removed,
+      // automatically mark the email as verified
+      emailVerified: true
     });
 
-    // Generate verification token
-    const verificationToken = newUser.getVerificationToken();
-    
-    // Save user to trigger pre-save middleware for password validation and hashing
+
+    // Save user
+    // Your User Model pre-save middleware
+    // should automatically hash the password
     await newUser.save();
 
-    // Send verification email
-    const frontendBaseUrl = process.env.FRONTEND_BASE_URL || "http://localhost:3000";
-    const verifyUrl = `${frontendBaseUrl}/verify-email/${verificationToken}`;
-    const message = `Please verify your email by clicking the link below: \n\n ${verifyUrl}`;
+    return res.status(201).json({
+      success: true,
+      message: "Registration successful. You can now log in."
+    });
 
-    try {
-      await sendEmail({ email: newUser.email, subject: "Email Verification", message });
-      res.json({ success: true, message: "User created successfully. Please check your email to verify your account." });
-    } catch (error) {
-      console.error('Error sending verification email:', error);
-      res.status(500).json({ success: false, message: "Failed to send verification email." });
-    }
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Something went wrong" });
+    console.error("Registration error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Registration failed. Please try again."
+    });
   }
 };
 
@@ -343,44 +361,6 @@ const deleteUser = async (req, res) => {
 };
 
 
-const verifyEmail = async (req, res) => {
-  console.log('VerifyEmail API called with token:', req.params.token);
-  
-  try {
-    const verificationToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
-    const user = await Users.findOne({
-      emailVerificationToken: verificationToken,
-      emailVerificationExpires: { $gt: Date.now() },
-    });
-
-    if (!user) {
-      console.log('Token invalid or expired');
-      return res.status(400).json({ success: false, message: "Verification token is invalid or has expired" });
-    }
-
-    if (user.emailVerified) {
-      console.log('Email already verified');
-      return res.status(400).json({ success: false, message: "Email is already verified." });
-    }
-
-    user.emailVerified = true;
-    user.emailVerificationToken = undefined;
-    user.emailVerificationExpires = undefined;
-    await user.save();
-
-    console.log('Email verified successfully');
-    return res.status(200).json({ success: true, message: "Email verified successfully" });
-
-  } catch (error) {
-    console.log('Error occurred:', error);
-    return res.status(500).json({ success: false, message: "Server error" });
-  }
-};
-
-
-
-
-
 
 // const changePassword = async (req, res) => {
 //   try {
@@ -486,7 +466,6 @@ module.exports = {
   getUsers,
   updateUser,
   deleteUser,
-  verifyEmail,
   changePassword,
   checkPasswordExpiry,
   logout,

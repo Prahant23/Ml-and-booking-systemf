@@ -11,7 +11,7 @@ const Admineditorder = () => {
         // Fetch order details using user ID
         const fetchOrders = async () => {
             try {
-                const response = await axios.get(`https://localhost:4000/api/createorder/`, {
+                const response = await axios.get(`http://localhost:4000/api/createorder/`, {
                     headers: {
                         Authorization: `Bearer ${token}`, // Include the token in the headers
                     },
@@ -35,7 +35,7 @@ const Admineditorder = () => {
     const handleApprove = async (orderId) => {
         try {
             const response = await axios.put(
-                `https://localhost:4000/api/createorder/updateOrderStatus/${orderId}`,
+                `http://localhost:4000/api/createorder/updateOrderStatus/${orderId}`,
                 { status: 'Approved' },
                 {
                     headers: {
@@ -60,7 +60,7 @@ const Admineditorder = () => {
     const handleCancel = async (orderId) => {
         try {
             const response = await axios.delete(
-                `https://localhost:4000/api/createorder/cancelOrder/${orderId}`,
+                `http://localhost:4000/api/createorder/cancelOrder/${orderId}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`, // Include the token in the headers

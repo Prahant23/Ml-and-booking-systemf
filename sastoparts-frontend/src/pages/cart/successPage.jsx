@@ -12,7 +12,7 @@ const SuccessPage = () => {
         // Fetch order details using user ID
         const fetchOrders = async () => {
             try {
-                const response = await axios.get(`https://localhost:4000/api/createOrder/user/${userId}`, {
+                const response = await axios.get(`http://localhost:4000/api/createOrder/user/${userId}`, {
                     headers: {
                         Authorization: `Bearer ${token}`, // Include the token in the headers
                     },

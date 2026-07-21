@@ -28,7 +28,7 @@ function Homepage() {
 
     try {
       await axios.post(
-        "https://localhost:4000/api/cart/addtocart",
+        "http://localhost:4000/api/cart/addtocart",
         {
           productId: product._id,
           quantity: 1,
@@ -49,7 +49,7 @@ function Homepage() {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "https://localhost:4000/api/product/getProducts"
+          "http://localhost:4000/api/product/getProducts"
         );
         const data = await response.json();
         setProducts(data.products);
